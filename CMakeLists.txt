@@ -3,4 +3,6 @@ project(ComponentManager)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(untitled main.cpp)
+add_executable(untitled src/main.cpp
+        include/stateLevel.h
+        include/observer.h)
