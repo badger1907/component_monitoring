@@ -1,0 +1,20 @@
+# CLion build output
+cmake-build-*/
+
+# CLion IDE settings
+.idea/
+
+# Compiled files
+*.exe
+*.o
+*.obj
+*.dll
+*.so
+*.a
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated telemetry data (if applicable)
+data/telemetry.csv
