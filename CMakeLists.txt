@@ -5,4 +5,8 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(untitled src/main.cpp
         include/stateLevel.h
-        include/observer.h)
+        include/observer.h
+        src/Sensor.cpp
+        include/Sensor.h
+        src/TempSensor.cpp
+        include/TempSensor.h)
