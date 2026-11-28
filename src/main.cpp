@@ -2,17 +2,78 @@
 
 // TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
-int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+// int main() {
+//     // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+//
+//     constexpr auto lang = "C++";
+//     std::cout << "Hello and welcome to " << lang << "!\n";
+//
+//     for (int i = 1; i <= 5; i++) {
+//         // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
+//         std::cout << "i = " << i << std::endl;
+//     }
+//
+//     return 0;
+//     // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
+// }
 
-    constexpr auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+#include <iostream>
 
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+#include "../include/observer.h"
+#include "../include/sensor.h"
+#include "../include/tempSensor.h"
+
+class TestObserver : public Observer {
+public:
+    void update(
+        const std::string& sensorID,
+        const std::string& componentID,
+        StateLevel state
+    ) override {
+        std::cout << "Notification received from sensor: "
+                  << sensorID << '\n';
+
+        std::cout << "Component: " << componentID << '\n';
+
+        std::cout << "New state: ";
+
+        switch (state) {
+            case StateLevel::NORMAL:
+                std::cout << "NORMAL";
+                break;
+
+            case StateLevel::WARNING:
+                std::cout << "WARNING";
+                break;
+
+            case StateLevel::ALERTED:
+                std::cout << "ALERTED";
+                break;
+        }
+
+        std::cout << "\n\n";
     }
+};
+
+int main()
+{
+    TestObserver observer;
+
+    TempSensor temperatureSensor(
+        "TEMP_001",
+        "ENGINE_001",
+        "ENGINE_001_TEMP",
+        10.0,  // lower warning
+        90.0// upper warning
+    );
+
+    temperatureSensor.attach(&observer);
+
+    temperatureSensor.updateReading(50.0);
+    temperatureSensor.updateReading(95.0);
+    temperatureSensor.updateReading(97.0);
+    temperatureSensor.updateReading(115.0);
+    temperatureSensor.updateReading(60.0);
 
     return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
 }
