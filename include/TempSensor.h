@@ -20,6 +20,8 @@ class TempSensor : public Sensor {
 
     StateLevel checkLevel(double value) const override;
 
+    std::string asString() const override;
+
 };
 
 

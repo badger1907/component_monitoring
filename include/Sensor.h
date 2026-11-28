@@ -7,20 +7,24 @@
 
 class Sensor {
     private:
-        std::string sensorID;
-        std::string componentID;
-        std::string description;
+
 
         double lastReading;
         bool hasReading;
 
-        double lowThreshold;
-        double highThreshold;
+
 
         StateLevel currentState;
 
         std::vector<Observer*> observers;
     protected:
+
+        std::string sensorID;
+        std::string componentID;
+        std::string description;
+
+        double lowThreshold;
+        double highThreshold;
         StateLevel evaluateReading(double value) const;
 
     public:
@@ -40,6 +44,8 @@ class Sensor {
 
 
     virtual StateLevel checkLevel(double value) const = 0;
+
+    virtual std::string asString() const = 0;
 
     void attach(Observer* observer);
     void detach(Observer* observer);

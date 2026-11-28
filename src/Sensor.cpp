@@ -21,6 +21,7 @@ Sensor::Sensor(
   lowThreshold(lowThreshold),
   highThreshold(highThreshold),
   hasReading(false),
+  lastReading(0),
   currentState(StateLevel::NORMAL)
 {
     if (sensorID.empty() || componentID.empty() ) {

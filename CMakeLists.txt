@@ -9,4 +9,6 @@ add_executable(untitled src/main.cpp
         src/Sensor.cpp
         include/Sensor.h
         src/TempSensor.cpp
-        include/TempSensor.h)
+        include/TempSensor.h
+        include/PreassureSensor.h
+        src/PreassureSensor.cpp)

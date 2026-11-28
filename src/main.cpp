@@ -20,6 +20,7 @@
 #include <iostream>
 
 #include "../include/observer.h"
+#include "../include/PreassureSensor.h"
 #include "../include/sensor.h"
 #include "../include/tempSensor.h"
 
@@ -30,10 +31,8 @@ public:
         const std::string& componentID,
         StateLevel state
     ) override {
-        std::cout << "Notification received from sensor: "
-                  << sensorID << '\n';
+        std::cout << "Notification received from sensor:\n";
 
-        std::cout << "Component: " << componentID << '\n';
 
         std::cout << "New state: ";
 
@@ -67,13 +66,27 @@ int main()
         90.0// upper warning
     );
 
+    PreassureSensor pSensor(
+    "PREASURE_001",
+    "ENGINE_001",
+    "ENGINE_001 preassure",
+    10.0,  // lower warning
+    90.0// upper warning
+);
+
     temperatureSensor.attach(&observer);
+    pSensor.attach(&observer);
 
     temperatureSensor.updateReading(50.0);
     temperatureSensor.updateReading(95.0);
     temperatureSensor.updateReading(97.0);
     temperatureSensor.updateReading(115.0);
     temperatureSensor.updateReading(60.0);
+
+    pSensor.updateReading(50.0);
+    pSensor.updateReading(70.0);
+    pSensor.updateReading(100.0);
+    pSensor.updateReading(50.0);
 
     return 0;
 }
