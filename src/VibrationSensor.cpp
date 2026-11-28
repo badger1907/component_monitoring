@@ -1,0 +1,39 @@
+//
+// Created by elean on 28/11/2026.
+//
+
+
+#include "../include/VibrationSensor.h"
+
+
+#include <stdexcept>
+
+VibrationSensor::VibrationSensor(
+const std::string& sensorID,
+const std::string& componentID,
+const std::string& description,
+double lowThreshold,
+double highThreshold
+)
+: Sensor(sensorID,componentID,description,lowThreshold,highThreshold)
+{
+
+}
+
+
+
+
+
+std::string VibrationSensor::asString() const {
+    std::string line1 = "VibrationSensor";
+    std::string line2 = "sensorID: "+sensorID + "\n";
+    std::string line3 = "componentID: "+componentID + "\n";
+    std::string line4 = "description: "+description + "\n";
+    std::string line5 = "lowThreshold: "+std::to_string(lowThreshold) + "\n";
+    std::string line6 = "highThreshold: "+std::to_string(highThreshold) + "\n";
+    return line1+line2+line3+line4;
+}
+
+StateLevel VibrationSensor::checkLevel(double value) const {
+    return evaluateReading(value);
+}
