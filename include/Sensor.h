@@ -50,7 +50,7 @@ class Sensor {
     void attach(Observer* observer);
     void detach(Observer* observer);
 
-    void notifyObservers() const;
+    void notifyObservers(StateLevel notificationState) const;
 
     StateLevel getCurrentState() const;
 

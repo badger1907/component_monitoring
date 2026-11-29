@@ -11,17 +11,30 @@
 
 TelemetryItem TelemReader::processLine(std::string line) {
     //split a line based on comma, make item
-    std::stringstream stream;
+    std::stringstream stream(line);
 
     int i = 0;
     std::string part;
     std::string arrayString[3];
-    while (getline(stream, part, ',')) {
+
+    while (std::getline(stream, part, ',') && i < 3) {
 
         arrayString[i] = part;
+        i++;
     }
 
-    TelemetryItem item =TelemetryItem(arrayString[0], stod(arrayString[1]), stod(arrayString[2]));
+    if (i != 3) {
+        throw std::invalid_argument("Invalid telemetry row: " + line);
+    }
+
+    TelemetryItem item =TelemetryItem(
+        arrayString[0],
+        std::stod(arrayString[1]),
+        std::stod(arrayString[2])
+        );
+
+    //std::cout<<"item found"<< std::endl;
+
     return item;
 
 }
@@ -30,13 +43,18 @@ std::vector<std::string> TelemReader::processLines() {
     std::vector<std::string> lines;
     std::ifstream f(fileName);
 
-    if (!f.good()) {
+    if (!f.is_open()) {
         std::cerr << "Error opening file " << fileName << std::endl;
     }
 
-    while (!f.eof()) {
-        std::string line;
-        std::getline(f, line);
+    std::string line;
+
+    while (std::getline(f, line)) {
+        if (line.empty()) {
+
+            continue;
+        }
+
         lines.push_back(line);
     }
 
@@ -51,7 +69,9 @@ void TelemReader::processFile() {
     std::vector<std::string> lines = processLines();
 
     for (auto line : lines) {
+
         TelemetryItem item = processLine(line);
+        //std::cout<<"line processed"<<line<< std::endl;
         telemetryItems.push_back(item);
     }
 }
@@ -62,6 +82,10 @@ std::string TelemReader::getFileName() {
 
 std::vector<TelemetryItem> TelemReader::getTelemetryItems() {
     return telemetryItems;
+}
+
+void TelemReader::clearTelemetryItems() {
+    telemetryItems.clear();
 }
 
 

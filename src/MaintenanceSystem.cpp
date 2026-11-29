@@ -26,6 +26,13 @@ MaintenanceSystem::~MaintenanceSystem() {
 }
 
 void MaintenanceSystem::startTelemetry() {
+    std::cout<<"starting thread"<< std::endl;
+
+    if (telemetryThread.joinable()) {
+        std::cout << "Telemetry is already running." << std::endl;
+        return;
+    }
+
     telemetryThreadRunning = true;
     telemetryThread = std::thread(&MaintenanceSystem::goLiveTelemetry, this);
 }
@@ -39,13 +46,20 @@ void MaintenanceSystem::stopTelemetry() {
 }
 
 void MaintenanceSystem::goLiveTelemetry() {
+    std::cout<<"starting telem"<< std::endl;
     int counter = 0;
     while (telemetryThreadRunning) {
         std::this_thread::sleep_for(100ms);
+        telemetryReader.clearTelemetryItems();
+        telemetryReader.processFile();
         std::vector<TelemetryItem> items =  telemetryReader.getTelemetryItems();
-        if (items.size() >= counter) {
+        //std::cout<<"checking items"<< std::endl;
+        if (items.size() > counter) {
+            //std::cout<<"found chnage"<< std::endl;
             for (std::size_t i = counter; i < items.size(); i++) {
+                //std::cout<<"process chnage"<<std::endl;
                 processTelemetry(items[i]);
+
             }
 
             counter = items.size();
@@ -84,7 +98,7 @@ void MaintenanceSystem::update(const std::string &sensorID, const std::string &c
 
     //dispaly
     std::cout << "Notification received from sensor:\n";
-    std::cout << "New state: ";
+    std::cout << "New state: "<< std::endl;
     switch (state) {
         case StateLevel::NORMAL:
             std::cout << "NORMAL";
@@ -169,8 +183,14 @@ MaintenanceItem MaintenanceSystem::performMaintenance() {
 
 void MaintenanceSystem::processTelemetry(TelemetryItem telemetry) {
     std::string sensorID = telemetry.getSensorID();
-    Sensor* sensor =  sensorRegistry[sensorID];
-    sensor->updateReading(telemetry.getValue());
+
+    auto it = sensorRegistry.find(sensorID);
+    if (it == sensorRegistry.end() || it->second == nullptr) {
+        std::cerr << "Unknown sensor ID: " << sensorID << std::endl;
+        return;
+    }
+
+    it->second->updateReading(telemetry.getValue());
 }
 
 std::string MaintenanceSystem::genReport() const {

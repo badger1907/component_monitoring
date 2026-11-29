@@ -14,7 +14,7 @@ void CommandLine::startCommandLine() {
     bool isRunning = true;
     MaintenanceSystem system = MaintenanceSystem();
     while (isRunning) {
-        std::cout<<">>";
+        std::cout << ">>";
         std::string line = getTextInput();
         if (line == "component") {
             std::cout<<"Component type: "<<std::endl;
@@ -44,7 +44,9 @@ void CommandLine::startCommandLine() {
            MaintenanceItem item =  system.performMaintenance();
         }
         else if (line == "start") {
-           system.startTelemetry();
+            std::cout << "Start command received" << std::endl;
+            system.startTelemetry();
+            std::cout << "sorted" << std::endl;
         }
         else if (line == "end") {
             system.stopTelemetry();
@@ -76,7 +78,7 @@ std::string CommandLine::getTextInput() {
     std::getline(std::cin, textInput);
     while (!validateTextInput(textInput)) {
         std::cout << "\n invalid try again: ";
-        std::cin >> textInput;
+        std::getline(std::cin, textInput);
     }
 
     return textInput;
@@ -87,7 +89,7 @@ double CommandLine::getDoubleInput() {
     std::getline(std::cin, textInput);
     while (!validateDoubleInput(textInput)) {
         std::cout << "\n invalid try again: ";
-        std::cin >> textInput;
+        std::getline(std::cin, textInput);
     }
 
     return stod(textInput);
@@ -98,7 +100,7 @@ double CommandLine::getIntInput() {
     std::getline(std::cin, textInput);
     while (!validateIntInput(textInput)) {
         std::cout << "\n invalid try again: ";
-        std::cin >> textInput;
+        std::getline(std::cin, textInput);
     }
 
     return stoi(textInput);
@@ -106,18 +108,27 @@ double CommandLine::getIntInput() {
 
 std::string CommandLine::getCompType() {
     std::string textInput = getTextInput();
-    while(!(textInput == "engine" || textInput == "computational"|| textInput == "landing")) {
-        std::cout << "must be of type engine, computational, or landing" << std::endl;
-        std::string textInput = getTextInput();
-    }
+    while (textInput != "engine" &&
+           textInput != "computational" &&
+           textInput != "landing") {
+
+        std::cout << "Must be engine, computational, or landing. Try again: ";
+        textInput = getTextInput();
+           }
+    return textInput;
+
 }
 
 std::string CommandLine::getSensorType() {
     std::string textInput = getTextInput();
-    while (!(textInput == "temperature" || textInput == "vibration"|| textInput == "preassure")) {
+    while (textInput != "temperature" &&
+           textInput != "vibration" &&
+           textInput != "preassure") {
         std::cout << "must be of type temperature, vibration or preassure" << std::endl;
-        std::string textInput = getTextInput();
+        textInput = getTextInput();
     }
+
+    return textInput;
 }
 
 bool CommandLine::validateTextInput(std::string textInput) {

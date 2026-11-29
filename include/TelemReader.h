@@ -28,6 +28,8 @@ public:
 
     std::string getFileName();
     std::vector<TelemetryItem> getTelemetryItems();
+
+    void clearTelemetryItems();
 };
 
 

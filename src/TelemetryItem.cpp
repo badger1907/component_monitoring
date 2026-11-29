@@ -4,10 +4,13 @@
 
 #include "../include/TelemetryItem.h"
 
+#include <iostream>
+#include <ostream>
 #include <stdexcept>
 
-TelemetryItem::TelemetryItem(std::string& sensorID, double timestamp, double value) : sensorID(sensorID), timestamp(timestamp), value(value) {
-    if (sensorID.empty() || timestamp <= 0.0) {
+TelemetryItem::TelemetryItem(std::string& sensorID, double value, double time) : sensorID(sensorID), timestamp(timestamp), value(value) {
+    //std::cout<<"id: "<<sensorID<<" value: "<<value<<" timestamp: "<<timestamp<<std::endl;
+    if (sensorID.empty() || timestamp < 0.0) {
         throw std::invalid_argument("camnnot have no sensor or a negative timestamp");
     }
 }

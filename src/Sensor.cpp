@@ -28,9 +28,10 @@ Sensor::Sensor(
         throw std::invalid_argument("IDs cannot be empty.");
     }
 
-    if (!std::isfinite(lowThreshold) || !std::isfinite(highThreshold) &&
-        !(lowThreshold > highThreshold ||
-          highThreshold < lowThreshold )){
+    if (!std::isfinite(lowThreshold) ||
+        !std::isfinite(highThreshold) ||
+        lowThreshold >= highThreshold)
+        {
             throw std::invalid_argument("Invalid sensor thresholds.");
           }
 }
@@ -42,15 +43,20 @@ void Sensor::updateReading(const double value) {
 
 
     if (newLevel != currentState) {
-        //if has changed either: normal --> warning (show warn),alerted --> normal (show alerted) alerted --> warning (show warn), warning --> normal ( show alerted)
+        StateLevel notificationState;
+
         if (newLevel == StateLevel::WARNING) {
-            currentState = StateLevel::WARNING;
+            notificationState = StateLevel::WARNING;
+
         }
         else {
-            currentState = StateLevel::ALERTED;
+            notificationState = StateLevel::ALERTED;
         }
 
-        notifyObservers();
+        currentState = newLevel;
+        notifyObservers(notificationState);
+
+
 
     }
 
@@ -89,9 +95,9 @@ void Sensor::detach(Observer *observer) {
     );
 }
 
-void Sensor::notifyObservers() const {
+void Sensor::notifyObservers(StateLevel notificationState) const {
     for (Observer* observer : observers) {
-        observer->update(sensorID,componentID,currentState);
+        observer->update(sensorID,componentID,notificationState);
     }
 }
 

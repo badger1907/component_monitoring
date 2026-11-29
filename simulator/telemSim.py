@@ -29,17 +29,21 @@ with open(fileName) as fileHandler:
 fileHandler.close()
 
 timer=0
-telem = open ("data/telem.csv", "w")
+
 while len(lines) != 0:
     id,value,timeStamp = lines[0].split(",")
     if int(timeStamp) <= timer:
+        telem = open ("data/telem.csv", "a")
         telem.write(lines[0])
+        telem.close()
         print ("time is now: " + lines[0])
         lines.pop(0)
     else:
         time.sleep(0.2)
         timer+=0.2
 
+telem = open ("data/telem.csv", "w")
+telem.close()
 print ("run finsihed")
 
 #read data in and store each line in a queue
