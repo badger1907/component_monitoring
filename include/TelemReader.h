@@ -14,14 +14,17 @@ private:
     std::string fileName;
     std::vector<TelemetryItem> telemetryItems;
 
-    TelemetryItem processLine(std::string line);
-    std::string getLines();
+
 
 public:
     TelemReader(std::string fileName);
     ~TelemReader() = default;
 
     void processFile();
+
+    TelemetryItem processLine(std::string line);
+    std::vector<std::string> processLines();
+
 
     std::string getFileName();
     std::vector<TelemetryItem> getTelemetryItems();

@@ -28,6 +28,8 @@ private:
     std::string getDescription() const {
         return description;
     }
+
+    std::string asString() const;
 };
 
 

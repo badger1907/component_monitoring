@@ -5,24 +5,25 @@
 #pragma once
 #include <map>
 #include <memory>
-#include <queue>
 #include <vector>
 
 #include "Component.h"
 #include "MaintenanceItem.h"
 #include "Observer.h"
 #include "TelemetryItem.h"
+#include "TelemReader.h"
 
 
 class MaintenanceSystem : public Observer{
     private:
     std::vector<std::unique_ptr<Component>> components;
     std::map<std::string,Sensor*> sensorRegistry;
-    std::queue<MaintenanceItem*> componentQueue;
+    std::vector<MaintenanceItem*> maintenanceQueue;
+    TelemReader telemetryReader;
 
 public:
 
-    MaintenanceSystem() = default;
+    MaintenanceSystem();
     virtual ~MaintenanceSystem() = default;
 
     void update(
@@ -31,14 +32,27 @@ public:
         StateLevel state
         );
 
-    void addSensor();
-    void addComponent();
+    bool addSensor(
+        const std::string &type,
+        const std::string &sensorID,
+        const std::string &componentID,
+        const std::string &description,
+        double lowThreshold,
+        double highThreshold);
 
-    void performMaintenance();
+    bool addComponent(
+        std::string& type,
+        std::string& name,
+        std::string& componentID
+        );
+
+    MaintenanceItem performMaintenance();
 
     void processTelemetry(TelemetryItem telemetry);
 
-    std::string genReport();
+    std::string genReport() const;
+
+    Component* getComponent(const std::string& componentID);
 
 
     //update implemented - notify in command line, add to list
