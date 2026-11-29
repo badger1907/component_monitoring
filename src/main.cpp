@@ -19,12 +19,10 @@ int main()
 {
 
 
-    MaintenanceSystem system = MaintenanceSystem();
+
     CommandLine CLI = CommandLine();
 
-    system.startTelemetry();
-    CLI.start();
-    system.startTelemetry();
+    CLI.startCommandLine();
 
     // std::string type = "engine";
     // std::string sType = "temperature";
