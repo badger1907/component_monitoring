@@ -16,7 +16,6 @@ public:
         double highThreshold
     );
 
-    VibrationSensor(const std::string &sensorID, const std::string &componentID, const std::string &description);
 
     StateLevel checkLevel(double value) const override;
 

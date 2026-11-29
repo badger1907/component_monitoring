@@ -11,4 +11,12 @@ add_executable(untitled src/main.cpp
         src/TempSensor.cpp
         include/TempSensor.h
         include/PreassureSensor.h
-        src/PreassureSensor.cpp)
+        src/PreassureSensor.cpp
+        include/VibrationSensor.h
+        src/VibrationSensor.cpp
+        src/SensorFactory.cpp
+        include/SensorFactory.h
+        src/Component.cpp
+        include/Component.h
+        include/EngineComponent.h
+        src/EngineComponent.cpp)

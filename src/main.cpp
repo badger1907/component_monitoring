@@ -23,6 +23,7 @@
 #include "../include/PreassureSensor.h"
 #include "../include/sensor.h"
 #include "../include/tempSensor.h"
+#include "../include/SensorFactory.h"
 
 class TestObserver : public Observer {
 public:
@@ -57,14 +58,32 @@ public:
 int main()
 {
     TestObserver observer;
-
-    TempSensor temperatureSensor(
+    auto sensor1 = SensorFactory::createSensor(
+        "temperature",
         "TEMP_001",
         "ENGINE_001",
         "ENGINE_001_TEMP",
         10.0,  // lower warning
         90.0// upper warning
     );
+
+    auto sensor2 = SensorFactory::createSensor(
+    "preassure",
+    "TEMP_001",
+    "ENGINE_001",
+    "ENGINE_001_TEMP",
+    10.0,  // lower warning
+    90.0// upper warning
+);
+    auto sensor3 = SensorFactory::createSensor(
+    "vibration",
+    "TEMP_001",
+    "ENGINE_001",
+    "ENGINE_001_TEMP",
+    10.0,  // lower warning
+    90.0// upper warning
+);
+
 
     PreassureSensor pSensor(
     "PREASURE_001",
@@ -74,19 +93,9 @@ int main()
     90.0// upper warning
 );
 
-    temperatureSensor.attach(&observer);
-    pSensor.attach(&observer);
 
-    temperatureSensor.updateReading(50.0);
-    temperatureSensor.updateReading(95.0);
-    temperatureSensor.updateReading(97.0);
-    temperatureSensor.updateReading(115.0);
-    temperatureSensor.updateReading(60.0);
 
-    pSensor.updateReading(50.0);
-    pSensor.updateReading(70.0);
-    pSensor.updateReading(100.0);
-    pSensor.updateReading(50.0);
+
 
     return 0;
 }
