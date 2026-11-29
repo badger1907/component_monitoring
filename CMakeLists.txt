@@ -23,4 +23,8 @@ add_executable(untitled src/main.cpp
         include/ComputationalComponent.h
         src/ComputationalComponent.cpp
         include/LandingComponent.h
-        src/LandingComponent.cpp)
+        src/LandingComponent.cpp
+        src/MaintenanceItem.cpp
+        include/MaintenanceItem.h
+        src/MaintenanceSystem.cpp
+        include/MaintenanceSystem.h)
