@@ -5,6 +5,7 @@
 #pragma once
 #include <map>
 #include <memory>
+#include <thread>
 #include <vector>
 
 #include "Component.h"
@@ -20,12 +21,17 @@ class MaintenanceSystem : public Observer{
     std::map<std::string,Sensor*> sensorRegistry;
     std::vector<MaintenanceItem*> maintenanceQueue;
     TelemReader telemetryReader;
+    std::thread telemetryThread;
+    std::atomic<bool> telemetryThreadRunning{false};
 
 public:
 
     MaintenanceSystem();
-    virtual ~MaintenanceSystem() = default;
+    virtual ~MaintenanceSystem();
 
+    void goLiveTelemetry();
+    void startTelemetry();
+    void stopTelemetry();
     void update(
         const std::string& sensorID,
         const std::string& componentID,

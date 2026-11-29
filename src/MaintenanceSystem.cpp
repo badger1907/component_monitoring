@@ -5,6 +5,9 @@
 #include "../include/MaintenanceSystem.h"
 
 #include <iostream>
+#include <chrono>
+#include <thread>
+#include <bits/this_thread_sleep.h>
 
 #include "../include/SensorFactory.h"
 #include "../include/EngineComponent.h"
@@ -12,8 +15,44 @@
 #include "../include/ComputationalComponent.h"
 #include "../include/TelemReader.h"
 
+using namespace std::chrono_literals;
+
 MaintenanceSystem::MaintenanceSystem() : telemetryReader("../simulator/data/telem.csv"){
 
+}
+
+MaintenanceSystem::~MaintenanceSystem() {
+    stopTelemetry();
+}
+
+void MaintenanceSystem::startTelemetry() {
+    telemetryThreadRunning = true;
+    telemetryThread = std::thread(&MaintenanceSystem::goLiveTelemetry, this);
+}
+
+void MaintenanceSystem::stopTelemetry() {
+    telemetryThreadRunning = false;
+
+    if (telemetryThread.joinable()) {
+        telemetryThread.join();
+    }
+}
+
+void MaintenanceSystem::goLiveTelemetry() {
+    int counter = 0;
+    while (telemetryThreadRunning) {
+        std::this_thread::sleep_for(100ms);
+        std::vector<TelemetryItem> items =  telemetryReader.getTelemetryItems();
+        if (items.size() >= counter) {
+            for (std::size_t i = counter; i < items.size(); i++) {
+                processTelemetry(items[i]);
+            }
+
+            counter = items.size();
+
+        }
+
+    }
 }
 
 Component* MaintenanceSystem::getComponent(const std::string &componentID) {
