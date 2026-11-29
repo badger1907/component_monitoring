@@ -27,4 +27,10 @@ add_executable(untitled src/main.cpp
         src/MaintenanceItem.cpp
         include/MaintenanceItem.h
         src/MaintenanceSystem.cpp
-        include/MaintenanceSystem.h)
+        include/MaintenanceSystem.h
+        src/TelemetryItem.cpp
+        include/TelemetryItem.h
+        src/TelemReader.cpp
+        include/TelemReader.h
+        src/CommandLine.cpp
+        include/CommandLine.h)
