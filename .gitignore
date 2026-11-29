@@ -17,4 +17,4 @@ __pycache__/
 *.pyc
 
 # Generated telemetry data (if applicable)
-data/telemetry.csv
+simulator/data/telemetry.csv
