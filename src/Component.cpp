@@ -5,8 +5,8 @@
 #include "../include/Component.h"
 
 Component::Component(
-    std::string &name,
-    std::string &componentID
+    std::string& name,
+    std::string& componentID
 )
     : name(name),
     componentID(componentID),

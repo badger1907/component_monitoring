@@ -9,8 +9,8 @@
 class EngineComponent : public Component {
 public:
     EngineComponent(
-        const std::string& componentID,
-        const std::string& name);
+        std::string& componentID,
+        std::string& name);
 
     std::string asString() const override;
 };

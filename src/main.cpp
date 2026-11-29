@@ -19,6 +19,7 @@
 
 #include <iostream>
 
+#include "../include/EngineComponent.h"
 #include "../include/observer.h"
 #include "../include/PreassureSensor.h"
 #include "../include/sensor.h"
@@ -84,14 +85,14 @@ int main()
     90.0// upper warning
 );
 
+std::string var = "test";
+EngineComponent eng = EngineComponent(var, var);
+eng.addSensor(std::move(sensor1));
+    eng.addSensor(std::move(sensor2));
+    eng.addSensor(std::move(sensor3));
+    std::cout << eng.asString();
 
-    PreassureSensor pSensor(
-    "PREASURE_001",
-    "ENGINE_001",
-    "ENGINE_001 preassure",
-    10.0,  // lower warning
-    90.0// upper warning
-);
+
 
 
 

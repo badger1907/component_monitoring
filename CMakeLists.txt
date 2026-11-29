@@ -19,4 +19,8 @@ add_executable(untitled src/main.cpp
         src/Component.cpp
         include/Component.h
         include/EngineComponent.h
-        src/EngineComponent.cpp)
+        src/EngineComponent.cpp
+        include/ComputationalComponent.h
+        src/ComputationalComponent.cpp
+        include/LandingComponent.h
+        src/LandingComponent.cpp)

@@ -23,8 +23,6 @@ class Component {
             std::string& componentID
         );
 
-        Component(const std::string& name, const std::string& string);
-
         virtual ~Component() = default;
 
     void addSensor(std::unique_ptr<Sensor> sensor);
