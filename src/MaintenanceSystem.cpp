@@ -101,15 +101,15 @@ void MaintenanceSystem::update(const std::string &sensorID, const std::string &c
     std::cout << "New state: "<< std::endl;
     switch (state) {
         case StateLevel::NORMAL:
-            std::cout << "NORMAL";
+            std::cout << "NORMAL"<< std::endl;
             break;
 
         case StateLevel::WARNING:
-            std::cout << "WARNING";
+            std::cout << "WARNING"<< std::endl;
             break;
 
         case StateLevel::ALERTED:
-            std::cout << "ALERTED";
+            std::cout << "ALERTED"<< std::endl;
             break;
     }
     std::cout << sensor->asString() << std::endl;

@@ -13,7 +13,7 @@ class Sensor {
         bool hasReading;
 
 
-
+        StateLevel notificationState;
         StateLevel currentState;
 
         std::vector<Observer*> observers;
