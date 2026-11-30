@@ -16,6 +16,7 @@ print("pick a test to run from list below")
 count = 1
 for i in files:
     print (count,": " + i)
+    count+=1
 
 file_select = int(input(""))
 
