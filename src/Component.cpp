@@ -48,3 +48,7 @@ std::string Component::getName() const {
 std::string Component::getComponentID() const {
     return componentID;
 }
+
+void Component::setComponentState(StateLevel level) {
+    componentState = level;
+}

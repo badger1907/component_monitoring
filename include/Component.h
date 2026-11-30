@@ -36,7 +36,7 @@ class Component {
     std::string getName() const;
     std::string getComponentID() const;
 
-
+    void setComponentState(StateLevel level);
 };
 
 

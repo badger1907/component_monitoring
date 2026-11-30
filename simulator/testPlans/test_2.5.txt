@@ -13,3 +13,4 @@ check alerts
 check list
 
 expected results:
+show error

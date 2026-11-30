@@ -1,11 +1,11 @@
 test 2
 
-aim: simple setup with one component and 2 sensors with a warning then dropping down to an alert
+aim: simple setup with one component and 2 sensors with one warning then dropping down to an alert
 
 setup:
 create a component (engine type, any name, ENG1)
-create a sensor (temperature type, any name, any description, TEMP1, ENG1)
-create a sensor (preassure sensor,any name, any description, PRS1, ENG1)
+create a sensor (temperature type, any name, any description, TEMP1, ENG1, 0, 100)
+create a sensor (preassure sensor,any name, any description, PRS1, ENG1, 50, 150)
 
 instructions:
 set up as above, run test2.txt in python telemSim
@@ -13,10 +13,4 @@ check alerts
 check list
 
 expected results:
-
-
-
-Run though – 2 bad sensors in same component
-Run though – multiple bad components
-Sensor recovers in run through
-Invalid telem data
+2 notifications and a maintanence item

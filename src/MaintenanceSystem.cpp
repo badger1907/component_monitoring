@@ -175,6 +175,7 @@ MaintenanceItem MaintenanceSystem::performMaintenance() {
     maintenanceQueue.erase(maintenanceQueue.begin());
     std::string id = temp->getComponentId();
     Component* component = getComponent(id);
+    component->setComponentState(StateLevel::NORMAL);
     Sensor* sensor =  sensorRegistry[temp->getRelatedSensor()];
     std::cout << "maintenance completed on: " << component->asString() << std::endl;
     std::cout << "related to a fault detected on: " << sensor->asString() << std::endl;
