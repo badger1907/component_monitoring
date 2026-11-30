@@ -13,6 +13,7 @@ check alerts
 check list
 
 expected results:
+3 notifications and one item
 
 
 
