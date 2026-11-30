@@ -42,23 +42,23 @@ void Sensor::updateReading(const double value) {
     lastReading = value;
     hasReading = true;
     StateLevel newLevel = checkLevel(value);
-    std::cout << "Reading: " << value << '\n';
-    std::cout << "Current state: " << static_cast<int>(currentState) << '\n';
-    std::cout << "New state: " << static_cast<int>(newLevel) << '\n';
+    // std::cout << "Reading: " << value << '\n';
+    // std::cout << "Current state: " << static_cast<int>(currentState) << '\n';
+    // std::cout << "New state: " << static_cast<int>(newLevel) << '\n';
 
 
     if (newLevel != currentState) {
-        std::cout<<"change"<<std::endl;
+        //std::cout<<"change"<<std::endl;
 
 
         if (newLevel == StateLevel::WARNING) {
             notificationState = StateLevel::WARNING;
-            std::cout<<"warning"<<std::endl;
+            //std::cout<<"warning"<<std::endl;
 
         }
         else {
             notificationState = StateLevel::ALERTED;
-            std::cout<<"alerted"<<std::endl;
+            //std::cout<<"alerted"<<std::endl;
         }
 
         currentState = newLevel;
@@ -76,14 +76,14 @@ StateLevel Sensor::evaluateReading(double value) const {
     if (hasReading && std::isfinite(value)) {
         if (value < lowThreshold) {
             newLevel = StateLevel::WARNING;
-            std::cout<<"warning";
+
         }
         if (value > highThreshold) {
             newLevel = StateLevel::WARNING;
-            std::cout<<"warning";
+
         }
     }
-    std::cout<<"new level: "<<std::endl;
+
     return newLevel;
 }
 

@@ -6,6 +6,8 @@
 #include "../include/PreassureSensor.h"
 
 
+#include <cmath>
+#include <iostream>
 #include <stdexcept>
 
 PreassureSensor::PreassureSensor(
@@ -34,6 +36,18 @@ std::string PreassureSensor::asString() const {
     return line1+line2+line3+line4;
 }
 
+//additonal leeway due to type of sensor
 StateLevel PreassureSensor::checkLevel(double value) const {
-    return evaluateReading(value);
+    StateLevel newLevel = StateLevel::NORMAL;
+    if (value && std::isfinite(value)) {
+        if (value < lowThreshold-10) {
+            newLevel = StateLevel::WARNING;
+
+        }
+        if (value > highThreshold+10) {
+            newLevel = StateLevel::WARNING;
+
+        }
+    }
+    return newLevel;
 }

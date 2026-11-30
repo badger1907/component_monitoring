@@ -26,7 +26,7 @@ MaintenanceSystem::~MaintenanceSystem() {
 }
 
 void MaintenanceSystem::startTelemetry() {
-    std::cout<<"starting thread"<< std::endl;
+    //std::cout<<"starting thread"<< std::endl;
 
     if (telemetryThread.joinable()) {
         std::cout << "Telemetry is already running." << std::endl;
@@ -46,7 +46,7 @@ void MaintenanceSystem::stopTelemetry() {
 }
 
 void MaintenanceSystem::goLiveTelemetry() {
-    std::cout<<"starting telem"<< std::endl;
+    //std::cout<<"starting telem"<< std::endl;
     int counter = 0;
     while (telemetryThreadRunning) {
         std::this_thread::sleep_for(100ms);
@@ -82,7 +82,20 @@ void MaintenanceSystem::update(const std::string &sensorID, const std::string &c
     //find sensor
     Sensor* sensor =  sensorRegistry[sensorID];
     Component* comp = getComponent(componentID);
+    std::string stringState;
+    switch (state) {
+        case StateLevel::NORMAL:
+            stringState = "Normal";
+            break;
 
+        case StateLevel::WARNING:
+            stringState = "Warning";
+            break;
+
+        case StateLevel::ALERTED:
+            stringState = "Alerted";
+            break;
+    }
 
     bool isFound = false;
     for (auto item : maintenanceQueue) {
@@ -92,26 +105,15 @@ void MaintenanceSystem::update(const std::string &sensorID, const std::string &c
     }
 
     if (!isFound) {
-        MaintenanceItem* maintenanceItem = new MaintenanceItem(sensorID, componentID, "");
+        MaintenanceItem* maintenanceItem = new MaintenanceItem(sensorID, componentID, stringState);
         maintenanceQueue.push_back(maintenanceItem);
     }
+
 
     //dispaly
     std::cout << "Notification received from sensor:\n";
     std::cout << "New state: "<< std::endl;
-    switch (state) {
-        case StateLevel::NORMAL:
-            std::cout << "NORMAL"<< std::endl;
-            break;
-
-        case StateLevel::WARNING:
-            std::cout << "WARNING"<< std::endl;
-            break;
-
-        case StateLevel::ALERTED:
-            std::cout << "ALERTED"<< std::endl;
-            break;
-    }
+    std::cout << stringState<< std::endl;
     std::cout << sensor->asString() << std::endl;
     std::cout << comp->asString() << std::endl;
 
@@ -175,7 +177,7 @@ MaintenanceItem MaintenanceSystem::performMaintenance() {
     Component* component = getComponent(id);
     Sensor* sensor =  sensorRegistry[temp->getRelatedSensor()];
     std::cout << "maintenance completed on: " << component->asString() << std::endl;
-    std::cout << "related to a fulat detedted on: " << sensor->asString() << std::endl;
+    std::cout << "related to a fault detected on: " << sensor->asString() << std::endl;
     return *temp;
 
     //remove from queue

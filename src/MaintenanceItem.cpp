@@ -10,8 +10,10 @@ sensorID(sensorID), componentID(componentID), description(description){
 
 std::string MaintenanceItem::asString() const {
     std::string item;
-    item.append("compID: " + componentID);
-    item.append("sensorID: " + sensorID);
-    item.append(" description: " + description);
+    item.append("Maintenance item:\n");
+    item.append("compID: " + componentID + "\n");
+    item.append("sensorID: " + sensorID  + "\n");
+    item.append(" description: " + description + "\n");
+    item.append("\n");
     return item;
 }

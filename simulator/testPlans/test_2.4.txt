@@ -1,0 +1,17 @@
+test 4
+
+aim: setup with 2 component each with 2 sensors with a warning on both at once
+
+setup:
+create a component (engine type, any name, ENG1)
+create a sensor (temperature type, any name, any description, TEMP1, ENG1)
+create a sensor (preassure sensor,any name, any description, PRS1, ENG1)
+
+instructions:
+set up as above, run test1.txt in python telemSim
+check alerts
+check list
+
+expected results:
+
+

@@ -9,8 +9,8 @@
 #include <iostream>
 
 void CommandLine::startCommandLine() {
-    std::cout<<"welcome the command line"<<std::endl;
-    std::cout<<"type help to see the list of commands"<<std::endl;
+    std::cout<<"Welcome the command line..."<<std::endl;
+    std::cout<<"Type help to see the list of commands"<<std::endl;
     bool isRunning = true;
     MaintenanceSystem system = MaintenanceSystem();
     while (isRunning) {
@@ -32,6 +32,11 @@ void CommandLine::startCommandLine() {
             std::string sensorID = getTextInput();
             std::cout<<"component id: "<<std::endl;
             std::string compID = getTextInput();
+            Component* comp = system.getComponent(compID);
+            if (comp == nullptr) {
+                std::cout<<"Component not found"<<std::endl;
+                continue;
+            }
             std::cout<<"sensor desc: "<<std::endl;
             std::string desc = getTextInput();
             std::cout<<"sensor lower threshold: "<<std::endl;
@@ -44,9 +49,9 @@ void CommandLine::startCommandLine() {
            MaintenanceItem item =  system.performMaintenance();
         }
         else if (line == "start") {
-            std::cout << "Start command received" << std::endl;
+            //std::cout << "Start command received" << std::endl;
             system.startTelemetry();
-            std::cout << "sorted" << std::endl;
+            //std::cout << "sorted" << std::endl;
         }
         else if (line == "end") {
             system.stopTelemetry();
